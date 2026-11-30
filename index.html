@@ -1,746 +1,85 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZHANG WEIRU | Portfolio</title>
-    <style>
-        :root {
-            --bg-color: #000000;
-            --text-color: #ffffff;
-            --item-width: 320px;
-            --item-height: 199px;
-        }
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000"><title>ZHANG WEIRU | Portfolio</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:1px solid #fff;outline-offset:4px}#viewport{position:fixed;inset:0;overflow:hidden;background:#000}#track{display:flex;width:200%;height:100%;transform:translate3d(0,0,0);transition:transform .66s cubic-bezier(.25,.85,.24,1);will-change:transform}#track[data-page="1"]{transform:translate3d(-50%,0,0)}.panel{position:relative;flex:0 0 50%;width:50%;height:100%;overflow:hidden;background:#000}.portfolio-frame{display:block;width:100%;height:100%;border:0;background:#000}.demo-panel{display:grid;place-items:center;padding:18px 0 56px}.demo-window{position:relative;overflow:hidden;flex:none;border-radius:var(--round,18px);background:#000}.demo-frame{display:block;position:absolute;left:0;top:0;width:375px;height:812px;border:0;transform-origin:0 0;transform:scale(var(--scale,1));background:#000}.side{position:fixed;z-index:10;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;padding:14px 12px;border:0;background:transparent;font-size:14px;letter-spacing:0;color:#a9a9a9;white-space:nowrap;opacity:1;transition:opacity .2s,color .2s}.side:hover{opacity:1;color:#cfcfcf}.side svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.next{right:20px}.prev{left:20px}.next .arrow-circle{width:42px;height:42px;border:1.2px solid rgba(169,169,169,.72);border-radius:999px;display:grid;place-items:center;transition:border-color .2s,transform .2s}.next .arrow-circle svg{width:18px;height:18px}.next:hover .arrow-circle{border-color:rgba(207,207,207,.9);transform:translateX(3px)}.prev:hover svg{transform:translateX(-3px)}.side[hidden]{display:none}.dots{position:fixed;z-index:11;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:3px 10px;align-items:center;touch-action:none;background:#0009;border-radius:24px}.dots button{border:0;background:none;width:22px;height:24px;padding:0;display:grid;place-items:center}.dots button::before{content:'';width:6px;height:6px;border-radius:50%;background:#656565;transition:background .25s,transform .25s}.dots button[aria-current="page"]::before{background:#fff;transform:scale(1.1)}.edge{position:fixed;z-index:9;top:18%;bottom:18%;width:22px;touch-action:none;background:transparent}.edge[hidden]{display:none}#edge-right{right:0}#edge-left{left:0}.dots[hidden]{display:none}.nav-hidden .edge,.nav-hidden .side,.nav-hidden .dots{display:none!important}#dots{display:none!important}
+@media(max-width:700px){.demo-panel{padding:8px 0 64px}.side{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none;gap:5px;font-size:10px;padding:12px 4px}.next{right:12px}.prev{left:12px}.side svg{width:15px;height:15px}.next .arrow-circle{width:34px;height:34px}.next .arrow-circle svg{width:15px;height:15px}.edge{width:18px}.dots{bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#track,.side,.side svg,.dots button::before{transition:none}}
+</style><style>
+.demo-panel{display:block;padding:0}.project-scroll{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#000}.project-scroll::-webkit-scrollbar{display:none}.project-hero{height:100%;min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);position:relative;padding:clamp(38px,8vh,78px) 0 45px;background:#000}.project-title{position:absolute;top:clamp(22px,4vh,48px);left:clamp(22px,2.6vw,52px);text-align:left}.project-title h1{font-size:clamp(20px,2vw,32px);letter-spacing:-.6px;margin:0 0 16px;font-weight:700}.contact{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.4}.contact span{font-size:9px;letter-spacing:.7px;color:#999;margin-top:3px}.contact b{font-weight:400}.project-hero video{display:block;width:auto;max-width:58vw;height:min(55vh,560px);aspect-ratio:956/720;object-fit:contain;background:#d8e0ed;border:0;flex:none}.steps-viewport{position:relative;width:min(58vw,920px);aspect-ratio:1200/250;flex:none;overflow:hidden;pointer-events:none}.steps-viewport iframe{width:1200px;height:250px;position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#000}.try-button{display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0 20px;color:#a9a9a9;font-size:14px;font-weight:400;flex:none}.try-button svg{width:38px;height:22px;stroke:#9a9a9a;fill:none;stroke-width:.9;transition:transform .2s}.try-button:hover svg{transform:translateY(4px)}.try-section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,6vh,72px);padding:55px 9vw 78px;background:#000}.project-description{max-width:1000px;text-align:center;font-size:clamp(12px,1.05vw,16px);font-weight:500;line-height:1.65}.project-description p{margin:0 0 5px}.project-description .demo-note{font-size:11px;font-weight:400;color:#888;margin-top:18px}.demo-window{flex:none}.prev{top:50%;left:13px;font-size:10px}.dots{background:#000b}.demo-panel .demo-frame{background:transparent}
+@media(max-width:700px){.project-hero{height:auto;min-height:100%;padding:95px 12px 55px;gap:22px}.project-title{top:22px;left:20px}.project-title h1{font-size:23px;margin-bottom:0}.contact{display:none}.project-hero video{width:min(92vw,560px);height:auto;max-width:none;aspect-ratio:956/720}.steps-viewport{width:94vw}.try-button{font-size:14px}.try-section{padding:50px 22px 80px;gap:34px}.prev{top:auto;bottom:8px;left:12px}.project-description{font-size:13px;line-height:1.7}}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+/* Align with the original Portfolio UI panel. */
+.demo-panel .project-scroll,.project-hero{width:100%}
+.project-title{top:40px;left:40px;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;color:#fff;mix-blend-mode:difference}
+.project-title h1{font-family:inherit;font-size:28px;font-weight:bold;letter-spacing:0;margin:0 0 20px;line-height:normal}
+.contact{display:block;font-size:14px;line-height:1.6;letter-spacing:normal;font-weight:400}.contact p{margin:0}.contact .label{font-size:11px;letter-spacing:1.5px;opacity:.7;margin-top:6px}
+.prev{left:20px;top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(0,0,0,.6);padding:0;display:grid;place-items:center;opacity:1;backdrop-filter:blur(6px);transition:background .2s;color:#fff}.prev svg{width:20px;height:20px;stroke-width:1.25}.prev:hover{background:rgba(255,255,255,.15)}.prev:hover svg{transform:none}.prev[hidden]{display:none}
+.try-button{font-family:inherit;font-size:14px;line-height:1.6;letter-spacing:0;font-weight:400;color:#a9a9a9}
+@media(max-width:768px){.project-title{top:20px;left:20px}.project-title h1{font-size:20px}.project-hero{height:auto;min-height:100%;padding:200px 12px 55px;gap:22px}.project-hero video{width:min(92vw,560px);height:auto;max-width:none;aspect-ratio:956/720}.steps-viewport{width:94vw}.prev{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:12px;transform:none;width:38px;height:38px}.prev svg{width:18px;height:18px}}
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            perspective: 2000px;
-            touch-action: none;
-        }
+/* V6: retain the header typography, expand the video and prototype. */
+.project-hero{height:auto;min-height:100%;gap:clamp(12px,2.2vh,22px);padding:clamp(40px,6vh,62px) 0 30px}
+.project-hero video{height:min(59vh,600px);max-width:58vw}
+.next,.try-button{font-family:inherit;font-size:14px;font-weight:400;letter-spacing:0;color:#a9a9a9;line-height:1.6}
+@media(max-width:768px){.project-hero{padding:200px 12px 45px;gap:22px}.project-hero video{width:min(94vw,600px);height:auto;max-width:none}.next,.try-button{font-size:14px}}
 
-        .world {
-            position: relative;
-            transform-style: preserve-3d;
-            cursor: grab;
-        }
-        .world:active { cursor: grabbing; }
-
-        .model-center {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform-style: preserve-3d;
-        }
-
-        .item {
-            position: absolute;
-            top: calc(var(--item-height) / -2);
-            left: 0;
-            width: var(--item-width);
-            height: var(--item-height);
-            transform-origin: left center;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            background-color: #111;
-            transition: box-shadow 0.3s, filter 0.3s, transform 3s cubic-bezier(0.25, 1, 0.5, 1);
-            cursor: pointer;
-        }
-        .item:hover {
-            filter: brightness(1.2);
-            box-shadow: 0 10px 40px rgba(255,255,255,0.2);
-        }
-        .item img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            pointer-events: none;
-            transform: rotateY(180deg);
-        }
-        .item.has-video::after {
-            content: '▶';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotateY(180deg);
-            width: 56px;
-            height: 56px;
-            background: rgba(0,0,0,0.55);
-            border: 2px solid rgba(255,255,255,0.85);
-            border-radius: 50%;
-            color: #fff;
-            font-size: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-left: 4px;
-            pointer-events: none;
-            backdrop-filter: blur(4px);
-        }
-
-        .ui-panel {
-            position: fixed;
-            top: 40px;
-            left: 40px;
-            z-index: 1000;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            mix-blend-mode: difference;
-            color: #ffffff;
-        }
-        .ui-panel h1 {
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-        .ui-panel .portfolio-description {
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .ui-panel .portfolio-description .label {
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            opacity: 0.7;
-            margin-top: 6px;
-        }
-
-        /* --- 通用 modal --- */
-        .modal {
-            position: fixed;
-            inset: 0;
-            background: #0a0a0a;
-            z-index: 9999;
-            display: none;
-        }
-        .modal.active { display: block; }
-
-        .modal-close {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(0,0,0,0.6);
-            border: 1px solid rgba(255,255,255,0.4);
-            color: #fff;
-            font-size: 20px;
-            cursor: pointer;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(6px);
-            transition: background 0.2s;
-        }
-        .modal-close:hover { background: rgba(255,255,255,0.15); }
-
-        /* --- 视频弹窗 --- */
-        #video-modal {
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-        #video-modal.active { display: flex; }
-
-        .video-box {
-            position: relative;
-            width: min(80vw, 1280px);
-            max-height: 85vh;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-            border-radius: 4px;
-            overflow: hidden;
-            background: #000;
-        }
-        .video-box video {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 85vh;
-            background: #000;
-        }
-
-        /* --- 作品集滚动阅读 --- */
-        .reader {
-            height: 100vh;
-            overflow-y: scroll;
-            overflow-x: hidden;
-            -webkit-overflow-scrolling: touch;
-            scroll-behavior: auto;
-            padding: 48px 20px 80px;
-            box-sizing: border-box;
-            touch-action: pan-y;
-        }
-
-        .reader-track {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-            max-width: 900px;
-            margin: 0 auto;
-            padding-bottom: 40px;
-        }
-
-        .reader-track img {
-            display: block;
-            width: 100%;
-            height: auto;
-            background: #1a1a1a;
-            border-radius: 2px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .back-to-top {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 160px;
-            height: 44px;
-            margin: 48px auto 0;
-            padding: 0 28px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.35);
-            color: #ddd;
-            font-size: 13px;
-            letter-spacing: 1.5px;
-            border-radius: 22px;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s, border-color 0.2s;
-        }
-        .back-to-top:hover {
-            background: rgba(255,255,255,0.2);
-            color: #fff;
-            border-color: rgba(255,255,255,0.6);
-        }
-
-        .reader-progress {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            background: rgba(0,0,0,0.55);
-            color: #ccc;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            letter-spacing: 1.5px;
-            z-index: 10001;
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255,255,255,0.1);
-            pointer-events: none;
-            user-select: none;
-        }
-
-        /* --- 章节目录 --- */
-        .reader-toc {
-            position: fixed;
-            top: 50%;
-            right: 24px;
-            z-index: 10002;
-            width: 24px;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 8px 0;
-            will-change: width;
-            touch-action: none;
-            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
-        }
-        .reader-toc:hover,
-        .reader-toc.touch-open {
-            width: min(240px, calc(100vw - 48px));
-            padding: 12px;
-            border: 1px solid rgba(255,255,255,0.14);
-            border-radius: 14px;
-            background: rgba(20,20,20,0.9);
-            box-shadow: 0 12px 36px rgba(0,0,0,0.35);
-            backdrop-filter: blur(12px);
-        }
-        .reader-toc button {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            height: 36px;
-            padding: 0 10px;
-            border: 0;
-            background: transparent;
-            color: rgba(255,255,255,0.58);
-            font: inherit;
-            font-size: 13px;
-            line-height: 1.3;
-            text-align: left;
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-        }
-        .reader-toc button::after {
-            content: '';
-            flex: 0 0 20px;
-            width: 20px;
-            height: 2px;
-            margin-left: 12px;
-            background: rgba(255,255,255,0.55);
-            transition: width 0.2s ease, flex-basis 0.2s ease, background 0.2s ease;
-        }
-        .reader-toc button:hover,
-        .reader-toc button:focus-visible {
-            color: #fff;
-            outline: none;
-        }
-        .reader-toc button:hover {
-            border-radius: 9px;
-            background: rgba(255,255,255,0.1);
-        }
-        .reader-toc button.touch-hover {
-            border-radius: 9px;
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-        }
-        .reader-toc button:hover::after,
-        .reader-toc button.touch-hover::after {
-            flex-basis: 40px;
-            width: 40px;
-        }
-        .reader-toc button.active::after { background: #fff; }
-        .reader-toc:not(:hover):not(.touch-open) button { padding: 0; color: transparent; }
-        .reader-toc:not(:hover):not(.touch-open) button::after {
-            position: absolute;
-            right: 0;
-            margin-left: 0;
-        }
-
-        @media (max-width: 768px) {
-            :root { --item-width: 200px; --item-height: 124px; }
-            .ui-panel { left: 20px; top: 20px; }
-            .ui-panel h1 { font-size: 20px; }
-            .video-box { width: 92vw; }
-            .modal-close { top: 14px; right: 14px; width: 38px; height: 38px; }
-            .reader { padding: 36px 12px 60px; }
-            .reader-track { gap: 16px; }
-            .reader-toc { right: 12px; }
-            .reader-toc:hover,
-            .reader-toc.touch-open { width: min(220px, calc(100vw - 24px)); }
-        }
-
-        /* Touch browsers may retain :hover after release; only touch-open may expand there. */
-        @media (hover: none) {
-            .reader-toc.force-collapsed {
-                width: 24px !important;
-                padding: 8px 0 !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-            }
-            .reader-toc.force-collapsed button {
-                padding: 0 !important;
-                color: transparent !important;
-            }
-            .reader-toc.force-collapsed button::after {
-                position: absolute;
-                right: 0;
-                margin-left: 0;
-            }
-            .reader-toc:hover:not(.touch-open) {
-                width: 24px;
-                padding: 8px 0;
-                border: 0;
-                border-radius: 0;
-                background: transparent;
-                box-shadow: none;
-                backdrop-filter: none;
-            }
-            .reader-toc:hover:not(.touch-open) button {
-                padding: 0;
-                color: transparent;
-            }
-            .reader-toc:hover:not(.touch-open) button::after {
-                position: absolute;
-                right: 0;
-                margin-left: 0;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="ui-panel">
-        <h1>ZHANG WEIRU</h1>
-        <div class="portfolio-description">
-            <p class="label">WECHAT</p>
-            <p>Poppyhehe</p>
-            <p class="label">TEL</p>
-            <p>+86 135 2608 9191</p>
-            <p class="label">MAIL</p>
-            <p>zwrxn001@126.com</p>
-        </div>
-    </div>
-
-    <div class="world" id="world">
-        <div class="model-center" id="model">
-            <div class="item" data-idx="1"  data-type="reader"><img src="p1.jpg"  alt="项目 1"></div>
-            <div class="item" data-idx="2"  data-type="reader"><img src="p2.jpg"  alt="项目 2"></div>
-            <div class="item" data-idx="3"  data-type="reader"><img src="p3.jpg"  alt="项目 3"></div>
-            <div class="item" data-idx="4"  data-type="reader"><img src="p4.jpg"  alt="项目 4"></div>
-            <div class="item" data-idx="5"  data-type="reader"><img src="p5.jpg"  alt="项目 5"></div>
-            <div class="item" data-idx="6"  data-type="reader"><img src="p6.jpg"  alt="项目 6"></div>
-            <div class="item" data-idx="7"  data-type="reader"><img src="p7.jpg"  alt="项目 7"></div>
-            <div class="item" data-idx="8"  data-type="reader"><img src="p8.jpg"  alt="项目 8"></div>
-            <div class="item has-video" data-idx="9"  data-type="video"><img src="p9.jpg"  alt="项目 9"></div>
-            <div class="item" data-idx="10" data-type="reader"><img src="p10.jpg" alt="项目 10"></div>
-            <div class="item" data-idx="11" data-type="reader"><img src="p11.jpg" alt="项目 11"></div>
-            <div class="item" data-idx="12" data-type="reader"><img src="p12.jpg" alt="项目 12"></div>
-        </div>
-    </div>
-
-    <!-- 视频弹窗 -->
-    <div class="modal" id="video-modal">
-        <button class="modal-close" id="video-close" aria-label="关闭">✕</button>
-        <div class="video-box">
-            <video id="video-player" controls preload="metadata" playsinline>
-                <source src="video.mp4" type="video/mp4">
-            </video>
-        </div>
-    </div>
-
-    <!-- 作品集滚动阅读 -->
-    <div class="modal" id="reader-modal">
-        <button class="modal-close" id="reader-close" aria-label="关闭">✕</button>
-        <div class="reader" id="reader" tabindex="-1">
-            <div class="reader-track" id="reader-track"></div>
-        </div>
-        <nav class="reader-toc" id="reader-toc" aria-label="作品集章节目录">
-            <button type="button" data-page="2">个人简介</button>
-            <button type="button" data-page="4">B站品牌暂停广告</button>
-            <button type="button" data-page="8">B站AI助手体验设计</button>
-            <button type="button" data-page="12">B站创作激励体验改版</button>
-            <button type="button" data-page="15">EZVIZ&amp;Gitex迪拜展会</button>
-            <button type="button" data-page="18">今之六兿</button>
-        </nav>
-        <div class="reader-progress" id="reader-progress">0 / 0</div>
-    </div>
-
-    <script>
-        // === 全局 modal 状态 ===
-        function anyModalOpen() {
-            return document.getElementById('reader-modal').classList.contains('active')
-                || document.getElementById('video-modal').classList.contains('active');
-        }
-
-        // --- 3D 轮播 ---
-        const items = document.querySelectorAll('.item');
-        const itemCount = items.length;
-        const theta = 360 / itemCount;
-        const world = document.getElementById('world');
-
-        let config = { radius: 10, tilt: 0 };
-
-        function updateMorphology() {
-            items.forEach((item, index) => {
-                const zOffset = index * 1;
-                item.style.transform = `
-                    rotateY(${theta * index}deg)
-                    translateX(${config.radius}px)
-                    translateZ(${zOffset}px)
-                    rotateX(${config.tilt}deg)
-                `;
-            });
-        }
-        updateMorphology();
-
-        setInterval(() => {
-            config.radius = Math.floor(Math.random() * 150) + 80;
-            config.tilt = Math.floor(Math.random() * 120) - 60;
-            updateMorphology();
-        }, 7000);
-
-        let isDragging = false;
-        let startX, startY;
-        let currentRotX = -15;
-        let currentRotY = 30;
-        let currentScale = 1;
-        const autoRotateSpeed = 0.15;
-
-        function animate() {
-            if (!isDragging) currentRotY += autoRotateSpeed;
-            world.style.transform = `scale(${currentScale}) rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
-            requestAnimationFrame(animate);
-        }
-        animate();
-
-        // 滚轮/拖动/缩放手势:modal 打开时直接屏蔽,不再响应该层
-        document.addEventListener('pointerdown', (e) => {
-            if (anyModalOpen()) return;
-            if (e.target.tagName.toLowerCase() === 'img') return;
-            if (e.pointerType === 'touch' && !e.isPrimary) return;
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-        });
-        document.addEventListener('pointermove', (e) => {
-            if (anyModalOpen()) return;
-            if (!isDragging || (e.pointerType === 'touch' && !e.isPrimary)) return;
-            const deltaX = e.clientX - startX;
-            const deltaY = e.clientY - startY;
-            currentRotY += deltaX * 0.4;
-            currentRotX -= deltaY * 0.4;
-            if (currentRotX > 85) currentRotX = 85;
-            if (currentRotX < -85) currentRotX = -85;
-            startX = e.clientX;
-            startY = e.clientY;
-        });
-        const endDrag = () => isDragging = false;
-        document.addEventListener('pointerup', endDrag);
-        document.addEventListener('pointercancel', endDrag);
-        document.addEventListener('wheel', (e) => {
-            if (anyModalOpen()) return;
-            currentScale -= e.deltaY * 0.002;
-            currentScale = Math.max(0.4, Math.min(3.5, currentScale));
-        }, { passive: true });
-
-        let initialPinchDistance = 0;
-        let startScale = 1;
-        document.addEventListener('touchstart', (e) => {
-            if (anyModalOpen()) return;
-            if (e.touches.length === 2) {
-                isDragging = false;
-                initialPinchDistance = Math.hypot(
-                    e.touches[0].clientX - e.touches[1].clientX,
-                    e.touches[0].clientY - e.touches[1].clientY
-                );
-                startScale = currentScale;
-            }
-        }, { passive: false });
-        document.addEventListener('touchmove', (e) => {
-            if (anyModalOpen()) return;
-            if (e.touches.length === 2) {
-                e.preventDefault();
-                const currentPinchDistance = Math.hypot(
-                    e.touches[0].clientX - e.touches[1].clientX,
-                    e.touches[0].clientY - e.touches[1].clientY
-                );
-                const scaleFactor = currentPinchDistance / initialPinchDistance;
-                currentScale = startScale * scaleFactor;
-                currentScale = Math.max(0.4, Math.min(3.5, currentScale));
-            }
-        }, { passive: false });
-
-        // --- 视频弹窗 ---
-        const videoModal = document.getElementById('video-modal');
-        const videoPlayer = document.getElementById('video-player');
-        const videoClose = document.getElementById('video-close');
-
-        function openVideo() {
-            videoModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            videoPlayer.currentTime = 0;
-            const p = videoPlayer.play();
-            if (p !== undefined) p.catch(() => {});
-        }
-        function closeVideo() {
-            videoModal.classList.remove('active');
-            videoPlayer.pause();
-            videoPlayer.currentTime = 0;
-            document.body.style.overflow = '';
-        }
-        videoClose.addEventListener('click', closeVideo);
-        videoModal.addEventListener('click', (e) => {
-            if (e.target === videoModal) closeVideo();
-        });
-
-        // --- 作品集滚动阅读 ---
-        const readerModal = document.getElementById('reader-modal');
-        const reader = document.getElementById('reader');
-        const readerTrack = document.getElementById('reader-track');
-        const readerProgress = document.getElementById('reader-progress');
-        const readerClose = document.getElementById('reader-close');
-        const readerToc = document.getElementById('reader-toc');
-        const PAGE_COUNT = 26;
-
-        let pagesBuilt = false;
-        function buildPages() {
-            if (pagesBuilt) return;
-            const frag = document.createDocumentFragment();
-            for (let i = 1; i <= PAGE_COUNT; i++) {
-                const num = String(i).padStart(2, '0');
-                const img = document.createElement('img');
-                img.src = `pages/page-${num}.jpg`;
-                img.alt = `page ${i}`;
-                img.decoding = 'async';
-                img.loading = 'eager';
-                if (i === 1) img.fetchPriority = 'high';
-                // 临时占位比例(图片未加载时容器不塌缩),加载完会被真实比例覆盖
-                img.style.aspectRatio = '1 / 1.414';
-                frag.appendChild(img);
-            }
-            const btn = document.createElement('button');
-            btn.className = 'back-to-top';
-            btn.textContent = '↑ 回到顶部';
-            btn.addEventListener('click', () => {
-                reader.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            frag.appendChild(btn);
-            readerTrack.appendChild(frag);
-            pagesBuilt = true;
-
-            readerTrack.addEventListener('load', (e) => {
-                if (e.target.tagName !== 'IMG') return;
-                const im = e.target;
-                if (im.naturalWidth && im.naturalHeight) {
-                    im.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`;
-                }
-            }, true);
-        }
-
-        function openReader(targetPage) {
-            buildPages();
-            readerModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            const idx = Math.max(0, Math.min(PAGE_COUNT - 1, (targetPage || 1) - 1));
-            const imgs = readerTrack.querySelectorAll('img');
-            const target = imgs[idx];
-            if (!target) return;
-
-            // 目标页关闭懒加载,确保立即下载(否则 load 事件可能迟迟不触发,定位失败)
-            target.loading = 'eager';
-
-            const doScroll = () => {
-                requestAnimationFrame(() => {
-                    target.scrollIntoView({ behavior: 'auto', block: 'start' });
-                    requestAnimationFrame(() => { reader.scrollTop -= 48; });
-                    updateProgress();
-                });
-            };
-
-            if (target.complete && target.naturalWidth > 0) {
-                doScroll();
-            } else {
-                target.addEventListener('load', doScroll, { once: true });
-                target.addEventListener('error', doScroll, { once: true });
-            }
-        }
-
-        function closeReader() {
-            readerModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        readerClose.addEventListener('click', closeReader);
-
-        function updateProgress() {
-            const imgs = readerTrack.querySelectorAll('img');
-            if (!imgs.length) return;
-            const containerTop = reader.getBoundingClientRect().top;
-            const viewportMid = containerTop + reader.clientHeight / 2;
-            let cur = 1;
-            for (let i = 0; i < imgs.length; i++) {
-                const r = imgs[i].getBoundingClientRect();
-                if (r.top <= viewportMid) cur = i + 1;
-            }
-            readerProgress.textContent = `${cur} / ${imgs.length}`;
-            const tocButtons = readerToc.querySelectorAll('button');
-            let activeIndex = 0;
-            tocButtons.forEach((button, index) => {
-                const page = parseInt(button.dataset.page, 10);
-                if (cur >= page) activeIndex = index;
-            });
-            tocButtons.forEach((button, index) => button.classList.toggle('active', index === activeIndex));
-        }
-        reader.addEventListener('scroll', updateProgress, { passive: true });
-
-        readerToc.querySelectorAll('button').forEach((button) => {
-            button.addEventListener('click', () => openReader(parseInt(button.dataset.page, 10)));
-        });
-
-        // 手机端按住目录展开,滑动选中,松手后跳转并立即收起。
-        let touchTocPointerId = null;
-        let touchTocTarget = null;
-        function updateTouchTocTarget(x, y) {
-            const element = document.elementFromPoint(x, y);
-            const button = element && element.closest ? element.closest('#reader-toc button') : null;
-            if (!button || !readerToc.contains(button)) return;
-            if (touchTocTarget) touchTocTarget.classList.remove('touch-hover');
-            touchTocTarget = button;
-            touchTocTarget.classList.add('touch-hover');
-        }
-        function resetTouchToc() {
-            if (touchTocTarget) touchTocTarget.classList.remove('touch-hover');
-            touchTocTarget = null;
-            touchTocPointerId = null;
-            readerToc.classList.remove('touch-open');
-            readerToc.classList.add('force-collapsed');
-        }
-        readerToc.addEventListener('pointerdown', (event) => {
-            if (event.pointerType !== 'touch') return;
-            touchTocPointerId = event.pointerId;
-            readerToc.classList.remove('force-collapsed');
-            readerToc.classList.add('touch-open');
-            readerToc.setPointerCapture(event.pointerId);
-            updateTouchTocTarget(event.clientX, event.clientY);
-            event.preventDefault();
-        });
-        readerToc.addEventListener('pointermove', (event) => {
-            if (event.pointerType !== 'touch' || event.pointerId !== touchTocPointerId) return;
-            updateTouchTocTarget(event.clientX, event.clientY);
-            event.preventDefault();
-        });
-        readerToc.addEventListener('pointerup', (event) => {
-            if (event.pointerType !== 'touch' || event.pointerId !== touchTocPointerId) return;
-            const page = touchTocTarget ? parseInt(touchTocTarget.dataset.page, 10) : 1;
-            resetTouchToc();
-            openReader(page);
-            event.preventDefault();
-        });
-        readerToc.addEventListener('pointercancel', resetTouchToc);
-
-        // --- 点击图片分发 ---
-        items.forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const type = item.dataset.type;
-                if (type === 'video') {
-                    openVideo();
-                } else {
-                    openReader(1);
-                }
-            });
-        });
-
-        // --- 键盘 ---
-        document.addEventListener('keydown', (e) => {
-            if (videoModal.classList.contains('active')) {
-                if (e.key === 'Escape') closeVideo();
-            }
-            if (readerModal.classList.contains('active')) {
-                if (e.key === 'Escape') closeReader();
-                if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P')) {
-                    e.preventDefault();
-                }
-            }
-        });
-
-        // 阻止图片拖拽
-        document.addEventListener('dragstart', e => {
-            if (e.target.tagName === 'IMG') e.preventDefault();
-        });
-    </script>
-</body>
-</html>
+/* V10: the four step labels appear only while hovering over the corresponding component. */
+.steps-viewport{overflow:visible}
+.step-hover{position:absolute;top:0;height:100%;z-index:2;pointer-events:auto;background:transparent;}
+.step-hover .step-tip{position:absolute;left:50%;top:calc(var(--tip-anchor,18%) + 12px);transform:translate(-50%,calc(-100% + 4px));opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0;color:#c6c6c6;background:rgba(16,16,16,.72);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .18s ease,transform .18s ease,visibility .18s;}
+@media(hover:hover) and (pointer:fine){.step-hover:hover .step-tip{opacity:1;visibility:visible;transform:translate(-50%,-100%);}}
+@media(prefers-reduced-motion:reduce){.step-hover .step-tip{transition:none}}
+</style></head><body>
+<main id="viewport"><div id="track" data-page="0">
+<section class="panel" id="portfolio" aria-label="Portfolio"><iframe class="portfolio-frame" id="portfolio-frame" title="Portfolio" src="portfolio.html" allow="fullscreen; autoplay" allowfullscreen></iframe></section>
+<section class="panel demo-panel" id="demo" aria-label="Interactive Demo" inert aria-hidden="true"><div class="project-scroll" id="project-scroll"><section class="project-hero" id="project-hero"><header class="project-title"><h1>Make a Decision</h1><div class="contact"><p class="label">PROJECT</p><p>Personal Project</p><p class="label">TYPE</p><p>AI Product Design</p><p class="label">FORMAT</p><p>Interactive Prototype</p></div></header><video id="project-video" controls playsinline preload="metadata" src="decision-demo.mp4" aria-label="Make a Decision 演示视频"></video><div class="steps-viewport" id="steps-viewport"><iframe id="steps-frame" title="四步交互动效：上传、生成、收藏、达成" src="decision-steps.html" tabindex="-1" aria-hidden="true"></iframe><div class="step-hover" style="left:4.250000%;width:20.833333%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">上传图片</span></div><div class="step-hover" style="left:32.250000%;width:23.666667%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">生成愿望卡</span></div><div class="step-hover" style="left:63.083333%;width:10.500000%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">查看愿望清单</span></div><div class="step-hover" style="left:80.750000%;width:15.000000%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">愿望达成</span></div></div><button class="try-button" id="try-button">Interactive Demo<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 3L22 19 42 3"/></svg></button></section><section class="try-section" id="try-section"><div class="demo-window" id="demo-window"><iframe class="demo-frame" id="demo-frame" title="Make a Decision — Interactive Demo" allow="fullscreen"></iframe></div><div class="project-description"><p>我们常常有很多想做的事，却因为对未知的犹豫、对现实的顾虑而迟迟没有行动。</p><p>Make a Decision 是一款基于生成式 AI 的个人决策与愿望试演工具。用户通过上传「I Have（当下）」与「I Want（向往）」两组图像，让 AI 将现实与愿望融合，生成具有个人代入感的 Decision Card，将抽象的想法转化为可感知的未来情境。</p><p>从愿望试演、决策收藏到 Achieve 达成记录，产品以卡片为核心交互载体，建立从想象到行动、从行动到回顾的体验闭环。</p><p>AI 不替用户做决定，而是让用户在做决定之前，拥有一次预先体验未来的机会。</p><p class="demo-note">交互原型 · 点击 Start 开始体验 · AI 生成使用演示素材</p></div></section></div></section>
+</div></main>
+<div class="edge" id="edge-right" aria-hidden="true"></div><div class="edge" id="edge-left" aria-hidden="true" hidden></div>
+<button class="side next" id="next" aria-label="Interactive Demo"><span>Interactive Demo</span><span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></button>
+<button class="side prev" id="prev" aria-label="Back to Portfolio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+<nav class="dots" id="dots" aria-label="页面切换"><button type="button" aria-label="Portfolio" aria-current="page" data-target="0"></button><button type="button" aria-label="Interactive Demo" data-target="1"></button></nav>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), track=$('track'), pf=$('portfolio-frame'), df=$('demo-frame'), panel=$('demo'), win=$('demo-window'), dots=[...$('dots').querySelectorAll('button')];
+let page=0,loaded=false,modal=false,lock=0;
+function loadDemo(){if(loaded)return;loaded=true;df.src='make-a-decision.html';}
+function resetDemo(){loaded=false;df.removeAttribute('srcdoc');df.src='about:blank';}
+window.addEventListener('pageshow',e=>{if(e.persisted){resetDemo();if(page===1)loadDemo();}});
+function sizeDemo(){const small=innerWidth<=700, scale=Math.min(1,(innerHeight-(small?72:74))/812,(innerWidth-(small?12:48))/375);const s=Math.max(.1,Math.min(scale,small?1:.96,innerHeight*(small?.96:.72)/812));win.style.width=375*s+'px';win.style.height=812*s+'px';win.style.setProperty('--scale',s);win.style.setProperty('--round',Math.round(18*s)+'px');}
+function updateNav(){document.body.classList.toggle('nav-hidden',page===0&&modal);}
+function setPage(n){n=Math.max(0,Math.min(1,n));if(n===page)return;if(n===1)loadDemo();page=n;syncSteps();if(n===0){$('project-video').pause();resetDemo();}track.dataset.page=String(n);$('portfolio').inert=n===1;panel.inert=n===0;$('portfolio').setAttribute('aria-hidden',String(n===1));panel.setAttribute('aria-hidden',String(n===0));$('next').hidden=n===1;$('prev').hidden=n===0;$('edge-right').hidden=n===1;$('edge-left').hidden=n===0;dots.forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});updateNav();lock=performance.now()+680;}
+$('next').onclick=()=>setPage(1);$('prev').onclick=()=>setPage(0);dots.forEach(b=>b.onclick=()=>setPage(+b.dataset.target));
+function onWheel(e){if(modal&&page===0)return;if(Math.abs(e.deltaX)<Math.max(15,Math.abs(e.deltaY)*1.25))return;if(e.cancelable)e.preventDefault();if(performance.now()<lock)return;setPage(e.deltaX>0?1:0);}
+window.addEventListener('wheel',onWheel,{passive:false});
+function onKey(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.matches?.('input,textarea,[contenteditable]')||(modal&&page===0))return;if(e.key==='ArrowRight'){e.preventDefault();setPage(1)}if(e.key==='ArrowLeft'){e.preventDefault();setPage(0)}}
+window.addEventListener('keydown',onKey);
+for(const surface of [$('edge-right'),$('edge-left')]){let start=null;surface.addEventListener('pointerdown',e=>{if(e.target===df||e.target.closest('button')||!e.isPrimary)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};try{surface.setPointerCapture(e.pointerId)}catch{}});surface.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)setPage(dx<0?1:0)});surface.addEventListener('pointercancel',()=>start=null);}
+// On the deployed same-origin site, keep the original 3D drag and modal interactions intact.
+function connectPortfolio(){
+  try{
+    const d=pf.contentDocument;if(!d?.body||!d.getElementById('reader-track')||d.documentElement.dataset.demoNavigation==='ready')return;
+    d.documentElement.dataset.demoNavigation='ready';
+    const style=d.createElement('style');style.textContent=`
+      .reader-demo-actions{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;margin:48px auto 0;}
+      .reader-demo-actions .back-to-top{margin:0;flex:none;}
+      .reader-demo-actions .reader-demo-button{width:160px;padding:0 12px;letter-spacing:0;gap:8px;white-space:nowrap;}
+      .reader-demo-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
+      @media(max-width:380px){.reader-demo-actions{gap:10px;}.reader-demo-actions .back-to-top{width:calc((100% - 10px)/2);min-width:0;padding:0 8px;font-size:12px;}}
+    `;d.head.appendChild(style);
+    function check(){
+      modal=!!d.querySelector('.modal.active');updateNav();
+      const top=d.querySelector('#reader-track .back-to-top:not(.reader-demo-button)');
+      if(!top||top.closest('.reader-demo-actions'))return;
+      const row=d.createElement('div');row.className='reader-demo-actions';
+      top.before(row);row.append(top);
+      const button=d.createElement('button');button.type='button';button.className='back-to-top reader-demo-button';button.innerHTML='<span>Interactive Demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
+      button.addEventListener('click',()=>{if(page===0){$('project-scroll').scrollTop=0;setPage(1);}});row.append(button);
+    }
+    new MutationObserver(check).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});check();
+    d.addEventListener('wheel',onWheel,{passive:false});d.addEventListener('keydown',onKey);
+  }catch{}
+}
+pf.addEventListener('load',connectPortfolio);connectPortfolio();
+const scroll=$('project-scroll'), steps=$('steps-frame'), stepsViewport=$('steps-viewport');let stepsVisible=true;function syncSteps(){steps.contentWindow?.postMessage({type:'steps-play',play:page===1&&stepsVisible&&!document.hidden},'*')}function sizeSteps(){steps.style.transform=`scale(${stepsViewport.clientWidth/1200})`};$('try-button').onclick=()=>$('try-section').scrollIntoView({behavior:'smooth',block:'start'});new IntersectionObserver(([entry])=>{stepsVisible=entry.isIntersecting;syncSteps()},{root:scroll,threshold:.25}).observe(stepsViewport);window.addEventListener('message',e=>{if(e.source===steps.contentWindow&&e.data?.type==='steps-ready')syncSteps()});document.addEventListener('visibilitychange',syncSteps);window.addEventListener('resize',()=>{sizeDemo();sizeSteps()});sizeDemo();sizeSteps();
+})();
+</script></body></html>
