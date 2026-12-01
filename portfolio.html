@@ -431,8 +431,9 @@
             <button type="button" data-page="4">AI Agent创意互动工作台</button>
             <button type="button" data-page="8">B站AI助手体验设计</button>
             <button type="button" data-page="12">B站创作激励体验改版</button>
-            <button type="button" data-page="15">EZVIZ&amp;Gitex迪拜展会</button>
-            <button type="button" data-page="18">今之六兿</button>
+            <button type="button" data-page="15">AI愿望生成器</button>
+            <button type="button" data-page="17">EZVIZ&amp;Gitex迪拜展会</button>
+            <button type="button" data-page="19">今之六兿</button>
         </nav>
         <div class="reader-progress" id="reader-progress">0 / 0</div>
     </div>
@@ -572,22 +573,50 @@
         const readerProgress = document.getElementById('reader-progress');
         const readerClose = document.getElementById('reader-close');
         const readerToc = document.getElementById('reader-toc');
-        const PAGE_COUNT = 26;
+        const PAGE_FILES = [
+            "page-01.jpg",
+            "page-02.jpg",
+            "page-03.jpg",
+            "page-04.jpg",
+            "page-05.jpg",
+            "page-06.jpg",
+            "page-07.jpg",
+            "page-08.jpg",
+            "page-09.jpg",
+            "page-10.jpg",
+            "page-11.jpg",
+            "page-12.jpg",
+            "page-13.jpg",
+            "page-14.jpg",
+            "decision-01.webp",
+            "decision-02.webp",
+            "ezviz-01.webp",
+            "ezviz-02.webp",
+            "page-18.jpg",
+            "page-19.jpg",
+            "page-20.jpg",
+            "page-21.jpg",
+            "page-22.jpg",
+            "page-23.jpg",
+            "page-24.jpg",
+            "page-25.jpg",
+            "page-26.jpg"
+        ];
+        const PAGE_COUNT = PAGE_FILES.length;
 
         let pagesBuilt = false;
         function buildPages() {
             if (pagesBuilt) return;
             const frag = document.createDocumentFragment();
             for (let i = 1; i <= PAGE_COUNT; i++) {
-                const num = String(i).padStart(2, '0');
                 const img = document.createElement('img');
-                img.src = `pages/page-${num}.jpg`;
+                img.src = `pages/${PAGE_FILES[i - 1]}`;
                 img.alt = `page ${i}`;
                 img.decoding = 'async';
                 img.loading = 'eager';
                 if (i === 1) img.fetchPriority = 'high';
                 // 临时占位比例(图片未加载时容器不塌缩),加载完会被真实比例覆盖
-                img.style.aspectRatio = '1 / 1.414';
+                img.style.aspectRatio = PAGE_FILES[i - 1].endsWith('.webp') ? '2048 / 1275' : '1 / 1.414';
                 frag.appendChild(img);
             }
             const btn = document.createElement('button');
