@@ -60,18 +60,17 @@ function connectPortfolio(){
     const d=pf.contentDocument;if(!d?.body||!d.getElementById('reader-track')||d.documentElement.dataset.demoNavigation==='ready')return;
     d.documentElement.dataset.demoNavigation='ready';
     const style=d.createElement('style');style.textContent=`
-      .reader-demo-actions{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;margin:48px auto 0;}
-      .reader-demo-actions .back-to-top{margin:0;flex:none;}
-      .reader-demo-actions .reader-demo-button{width:160px;padding:0 12px;letter-spacing:0;gap:8px;white-space:nowrap;}
+      .reader-demo-actions{display:flex;align-items:center;justify-content:flex-end;width:100%;margin:-8px 0; flex:none;}
+      .reader-demo-actions .reader-demo-button{margin:0;flex:none;width:160px;height:44px;padding:0 12px;letter-spacing:0;gap:8px;white-space:nowrap;}
       .reader-demo-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
-      @media(max-width:380px){.reader-demo-actions{gap:10px;}.reader-demo-actions .back-to-top{width:calc((100% - 10px)/2);min-width:0;padding:0 8px;font-size:12px;}}
+      @media(max-width:768px){.reader-demo-actions{margin:0;}}
     `;d.head.appendChild(style);
     function check(){
       modal=!!d.querySelector('.modal.active');updateNav();
-      const top=d.querySelector('#reader-track .back-to-top:not(.reader-demo-button)');
-      if(!top||top.closest('.reader-demo-actions'))return;
+      const spread=d.querySelector('#reader-track img[src="pages/decision-02.webp"]');
+      if(!spread||d.querySelector('#reader-track .reader-demo-actions'))return;
       const row=d.createElement('div');row.className='reader-demo-actions';
-      top.before(row);row.append(top);
+      spread.after(row);
       const button=d.createElement('button');button.type='button';button.className='back-to-top reader-demo-button';button.innerHTML='<span>Interactive Demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
       button.addEventListener('click',()=>{if(page===0){$('project-scroll').scrollTop=0;setPage(1);}});row.append(button);
     }
