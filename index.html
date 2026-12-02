@@ -1,78 +1,15 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000"><title>ZHANG WEIRU | Portfolio</title>
-<style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000"><title>ZHANG WEIRU | Portfolio</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:1px solid #fff;outline-offset:4px}#viewport{position:fixed;inset:0;overflow:hidden;background:#000}#track{display:flex;width:200%;height:100%;transform:translate3d(0,0,0);transition:transform .66s cubic-bezier(.25,.85,.24,1);will-change:transform}#track[data-page="1"]{transform:translate3d(-50%,0,0)}.panel{position:relative;flex:0 0 50%;width:50%;height:100%;overflow:hidden;background:#000}.portfolio-frame{display:block;width:100%;height:100%;border:0;background:#000}.demo-panel{display:grid;place-items:center;padding:18px 0 56px}.demo-window{position:relative;overflow:hidden;flex:none;border-radius:var(--round,18px);background:#000}.demo-frame{display:block;position:absolute;left:0;top:0;width:375px;height:812px;border:0;transform-origin:0 0;transform:scale(var(--scale,1));background:#000}.side{position:fixed;z-index:10;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;padding:14px 12px;border:0;background:transparent;font-size:14px;letter-spacing:0;color:#a9a9a9;white-space:nowrap;opacity:1;transition:opacity .2s,color .2s}.side:hover{opacity:1;color:#cfcfcf}.side svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.next{right:20px}.prev{left:20px}.next .arrow-circle{width:42px;height:42px;border:1.2px solid rgba(169,169,169,.72);border-radius:999px;display:grid;place-items:center;transition:border-color .2s,transform .2s}.next .arrow-circle svg{width:18px;height:18px}.next:hover .arrow-circle{border-color:rgba(207,207,207,.9);transform:translateX(3px)}.prev:hover svg{transform:translateX(-3px)}.side[hidden]{display:none}.dots{position:fixed;z-index:11;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:3px 10px;align-items:center;touch-action:none;background:#0009;border-radius:24px}.dots button{border:0;background:none;width:22px;height:24px;padding:0;display:grid;place-items:center}.dots button::before{content:'';width:6px;height:6px;border-radius:50%;background:#656565;transition:background .25s,transform .25s}.dots button[aria-current="page"]::before{background:#fff;transform:scale(1.1)}.edge{position:fixed;z-index:9;top:18%;bottom:18%;width:22px;touch-action:none;background:transparent}.edge[hidden]{display:none}#edge-right{right:0}#edge-left{left:0}.dots[hidden]{display:none}.nav-hidden .edge,.nav-hidden .side,.nav-hidden .dots{display:none!important}#dots{display:none!important}
 @media(max-width:700px){.demo-panel{padding:8px 0 64px}.side{top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none;gap:5px;font-size:10px;padding:12px 4px}.next{right:12px}.prev{left:12px}.side svg{width:15px;height:15px}.next .arrow-circle{width:34px;height:34px}.next .arrow-circle svg{width:15px;height:15px}.edge{width:18px}.dots{bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#track,.side,.side svg,.dots button::before{transition:none}}
-</style><style>
-.demo-panel{display:block;padding:0}.project-scroll{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#000}.project-scroll::-webkit-scrollbar{display:none}.project-hero{height:100%;min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);position:relative;padding:clamp(38px,8vh,78px) 0 45px;background:#000}.project-title{position:absolute;top:clamp(22px,4vh,48px);left:clamp(22px,2.6vw,52px);text-align:left}.project-title h1{font-size:clamp(20px,2vw,32px);letter-spacing:-.6px;margin:0 0 16px;font-weight:700}.contact{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.4}.contact span{font-size:9px;letter-spacing:.7px;color:#999;margin-top:3px}.contact b{font-weight:400}.project-hero video{display:block;width:auto;max-width:58vw;height:min(55vh,560px);aspect-ratio:956/720;object-fit:contain;background:#d8e0ed;border:0;flex:none}.steps-viewport{position:relative;width:min(58vw,920px);aspect-ratio:1200/250;flex:none;overflow:hidden;pointer-events:none}.steps-viewport iframe{width:1200px;height:250px;position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#000}.try-button{display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0 20px;color:#a9a9a9;font-size:14px;font-weight:400;flex:none}.try-button svg{width:38px;height:22px;stroke:#9a9a9a;fill:none;stroke-width:.9;transition:transform .2s}.try-button:hover svg{transform:translateY(4px)}.try-section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(30px,6vh,72px);padding:55px 9vw 78px;background:#000}.project-description{max-width:1000px;text-align:center;font-size:clamp(12px,1.05vw,16px);font-weight:500;line-height:1.65}.project-description p{margin:0 0 5px}.project-description .demo-note{font-size:11px;font-weight:400;color:#888;margin-top:18px}.demo-window{flex:none}.prev{top:50%;left:13px;font-size:10px}.dots{background:#000b}.demo-panel .demo-frame{background:transparent}
-@media(max-width:700px){.project-hero{height:auto;min-height:100%;padding:95px 12px 55px;gap:22px}.project-title{top:22px;left:20px}.project-title h1{font-size:23px;margin-bottom:0}.contact{display:none}.project-hero video{width:min(92vw,560px);height:auto;max-width:none;aspect-ratio:956/720}.steps-viewport{width:94vw}.try-button{font-size:14px}.try-section{padding:50px 22px 80px;gap:34px}.prev{top:auto;bottom:8px;left:12px}.project-description{font-size:13px;line-height:1.7}}
-
-/* Align with the original Portfolio UI panel. */
-.demo-panel .project-scroll,.project-hero{width:100%}
-.project-title{top:40px;left:40px;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;color:#fff;mix-blend-mode:difference}
-.project-title h1{font-family:inherit;font-size:28px;font-weight:bold;letter-spacing:0;margin:0 0 20px;line-height:normal}
-.contact{display:block;font-size:14px;line-height:1.6;letter-spacing:normal;font-weight:400}.contact p{margin:0}.contact .label{font-size:11px;letter-spacing:1.5px;opacity:.7;margin-top:6px}
-.prev{left:20px;top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(0,0,0,.6);padding:0;display:grid;place-items:center;opacity:1;backdrop-filter:blur(6px);transition:background .2s;color:#fff}.prev svg{width:20px;height:20px;stroke-width:1.25}.prev:hover{background:rgba(255,255,255,.15)}.prev:hover svg{transform:none}.prev[hidden]{display:none}
-.try-button{font-family:inherit;font-size:14px;line-height:1.6;letter-spacing:0;font-weight:400;color:#a9a9a9}
-@media(max-width:768px){.project-title{top:20px;left:20px}.project-title h1{font-size:20px}.project-hero{height:auto;min-height:100%;padding:200px 12px 55px;gap:22px}.project-hero video{width:min(92vw,560px);height:auto;max-width:none;aspect-ratio:956/720}.steps-viewport{width:94vw}.prev{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:12px;transform:none;width:38px;height:38px}.prev svg{width:18px;height:18px}}
-
-/* V6: retain the header typography, expand the video and prototype. */
-.project-hero{height:auto;min-height:100%;gap:clamp(12px,2.2vh,22px);padding:clamp(40px,6vh,62px) 0 30px}
-.project-hero video{height:min(59vh,600px);max-width:58vw}
-.next,.try-button{font-family:inherit;font-size:14px;font-weight:400;letter-spacing:0;color:#a9a9a9;line-height:1.6}
-@media(max-width:768px){.project-hero{padding:200px 12px 45px;gap:22px}.project-hero video{width:min(94vw,600px);height:auto;max-width:none}.next,.try-button{font-size:14px}}
-
-/* V10: the four step labels appear only while hovering over the corresponding component. */
-.steps-viewport{overflow:visible}
-.step-hover{position:absolute;top:0;height:100%;z-index:2;pointer-events:auto;background:transparent;}
-.step-hover .step-tip{position:absolute;left:50%;top:calc(var(--tip-anchor,18%) + 12px);transform:translate(-50%,calc(-100% + 4px));opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;font-family:inherit;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0;color:#c6c6c6;background:rgba(16,16,16,.72);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .18s ease,transform .18s ease,visibility .18s;}
-@media(hover:hover) and (pointer:fine){.step-hover:hover .step-tip{opacity:1;visibility:visible;transform:translate(-50%,-100%);}}
-@media(prefers-reduced-motion:reduce){.step-hover .step-tip{transition:none}}
-</style></head><body>
-<main id="viewport"><div id="track" data-page="0">
-<section class="panel" id="portfolio" aria-label="Portfolio"><iframe class="portfolio-frame" id="portfolio-frame" title="Portfolio" src="portfolio.html" allow="fullscreen; autoplay" allowfullscreen></iframe></section>
-<section class="panel demo-panel" id="demo" aria-label="Interactive Demo" inert aria-hidden="true"><div class="project-scroll" id="project-scroll"><section class="project-hero" id="project-hero"><header class="project-title"><h1>Make a Decision</h1><div class="contact"><p class="label">PROJECT</p><p>Personal Project</p><p class="label">TYPE</p><p>AI Product Design</p><p class="label">FORMAT</p><p>Interactive Prototype</p></div></header><video id="project-video" controls playsinline preload="metadata" poster="decision-video-poster.svg" src="decision-demo.mp4" aria-label="Make a Decision 演示视频"></video><div class="steps-viewport" id="steps-viewport"><iframe id="steps-frame" title="四步交互动效：上传、生成、收藏、达成" src="decision-steps.html" tabindex="-1" aria-hidden="true"></iframe><div class="step-hover" style="left:4.250000%;width:20.833333%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">上传图片</span></div><div class="step-hover" style="left:32.250000%;width:23.666667%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">生成愿望卡</span></div><div class="step-hover" style="left:63.083333%;width:10.500000%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">查看愿望清单</span></div><div class="step-hover" style="left:80.750000%;width:15.000000%;--tip-anchor:22%" aria-hidden="true"><span class="step-tip">愿望达成</span></div></div><button class="try-button" id="try-button">Interactive Demo<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 3L22 19 42 3"/></svg></button></section><section class="try-section" id="try-section"><div class="demo-window" id="demo-window"><iframe class="demo-frame" id="demo-frame" title="Make a Decision — Interactive Demo" allow="fullscreen"></iframe></div><div class="project-description"><p>我们常常有很多想做的事，却因为对未知的犹豫、对现实的顾虑而迟迟没有行动。</p><p>Make a Decision 是一款基于生成式 AI 的个人决策与愿望试演工具。用户通过上传「I Have（当下）」与「I Want（向往）」两组图像，让 AI 将现实与愿望融合，生成具有个人代入感的 Decision Card，将抽象的想法转化为可感知的未来情境。</p><p>从愿望试演、决策收藏到 Achieve 达成记录，产品以卡片为核心交互载体，建立从想象到行动、从行动到回顾的体验闭环。</p><p>AI 不替用户做决定，而是让用户在做决定之前，拥有一次预先体验未来的机会。</p><p class="demo-note">交互原型 · 点击 Start 开始体验 · AI 生成使用演示素材</p></div></section></div></section>
-</div></main>
-<div class="edge" id="edge-right" aria-hidden="true"></div><div class="edge" id="edge-left" aria-hidden="true" hidden></div>
-<button class="side next" id="next" aria-label="Interactive Demo"><span>Interactive Demo</span><span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></button>
-<button class="side prev" id="prev" aria-label="Back to Portfolio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
-<nav class="dots" id="dots" aria-label="页面切换"><button type="button" aria-label="Portfolio" aria-current="page" data-target="0"></button><button type="button" aria-label="Interactive Demo" data-target="1"></button></nav>
-<script>
+</style><style>.panel{width:100%;height:100%}</style></head><body><main id="viewport"><section class="panel" id="portfolio" aria-label="Portfolio"><iframe class="portfolio-frame" id="portfolio-frame" title="Portfolio" src="portfolio.html" allow="fullscreen; autoplay" allowfullscreen></iframe></section></main><button class="side next" id="next" aria-label="Interactive Demo"><span>Interactive Demo</span><span class="arrow-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></button><script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), track=$('track'), pf=$('portfolio-frame'), df=$('demo-frame'), panel=$('demo'), win=$('demo-window'), dots=[...$('dots').querySelectorAll('button')];
-let page=0,loaded=false,modal=false,lock=0;
-// Preload a genuine frame from the demo video while the portfolio is being viewed.
-// A local screenshot poster is already available, so slow connections never show a blank cover.
-function prepareVideoPoster(){
-  const target=$('project-video');
-  if(!target||target.dataset.posterPrepared)return;
-  target.dataset.posterPrepared='1';
-  const preview=document.createElement('video');
-  preview.preload='auto';preview.muted=true;preview.playsInline=true;
-  let done=false;
-  function cleanup(){if(done)return;done=true;preview.pause();preview.removeAttribute('src');preview.load();}
-  preview.addEventListener('error',cleanup,{once:true});
-  preview.addEventListener('loadedmetadata',()=>{try{preview.currentTime=Math.min(50,Math.max(0,preview.duration-.1));}catch{cleanup();}},{once:true});
-  preview.addEventListener('seeked',()=>{try{if(preview.readyState>=2&&preview.videoWidth&&target.paused&&target.currentTime===0&&target.played.length===0&&page===0){const canvas=document.createElement('canvas');canvas.width=preview.videoWidth;canvas.height=preview.videoHeight;canvas.getContext('2d').drawImage(preview,0,0);target.poster=canvas.toDataURL('image/jpeg',.9);}}catch{}finally{cleanup();}},{once:true});
-  preview.src=target.getAttribute('src');preview.load();
-  window.setTimeout(cleanup,20000);
-}
-if(document.readyState==='complete')prepareVideoPoster();else window.addEventListener('load',prepareVideoPoster,{once:true});
-
-function loadDemo(){if(loaded)return;loaded=true;df.src='make-a-decision.html';}
-function resetDemo(){loaded=false;df.removeAttribute('srcdoc');df.src='about:blank';}
-window.addEventListener('pageshow',e=>{if(e.persisted){resetDemo();if(page===1)loadDemo();}});
-function sizeDemo(){const small=innerWidth<=700, scale=Math.min(1,(innerHeight-(small?72:74))/812,(innerWidth-(small?12:48))/375);const s=Math.max(.1,Math.min(scale,small?1:.96,innerHeight*(small?.96:.72)/812));win.style.width=375*s+'px';win.style.height=812*s+'px';win.style.setProperty('--scale',s);win.style.setProperty('--round',Math.round(18*s)+'px');}
-function updateNav(){document.body.classList.toggle('nav-hidden',page===0&&modal);}
-function setPage(n){n=Math.max(0,Math.min(1,n));if(n===page)return;if(n===1)loadDemo();page=n;syncSteps();if(n===0){$('project-video').pause();resetDemo();}track.dataset.page=String(n);$('portfolio').inert=n===1;panel.inert=n===0;$('portfolio').setAttribute('aria-hidden',String(n===1));panel.setAttribute('aria-hidden',String(n===0));$('next').hidden=n===1;$('prev').hidden=n===0;$('edge-right').hidden=n===1;$('edge-left').hidden=n===0;dots.forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});updateNav();lock=performance.now()+680;}
-$('next').onclick=()=>setPage(1);$('prev').onclick=()=>setPage(0);dots.forEach(b=>b.onclick=()=>setPage(+b.dataset.target));
-function onWheel(e){if(modal&&page===0)return;if(Math.abs(e.deltaX)<Math.max(15,Math.abs(e.deltaY)*1.25))return;if(e.cancelable)e.preventDefault();if(performance.now()<lock)return;setPage(e.deltaX>0?1:0);}
-window.addEventListener('wheel',onWheel,{passive:false});
-function onKey(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.matches?.('input,textarea,[contenteditable]')||(modal&&page===0))return;if(e.key==='ArrowRight'){e.preventDefault();setPage(1)}if(e.key==='ArrowLeft'){e.preventDefault();setPage(0)}}
+const $=id=>document.getElementById(id),pf=$('portfolio-frame');let modal=false;
+function updateNav(){document.body.classList.toggle('nav-hidden',modal);}
+function goDemo(readerPage){if(readerPage)history.replaceState({readerPage},'');location.assign('demo.html?from=portfolio');}
+$('next').onclick=()=>goDemo();
+function onKey(e){if(modal||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.matches?.('input,textarea,[contenteditable]'))return;if(e.key==='ArrowRight'){e.preventDefault();goDemo();}}
 window.addEventListener('keydown',onKey);
-for(const surface of [$('edge-right'),$('edge-left')]){let start=null;surface.addEventListener('pointerdown',e=>{if(e.target===df||e.target.closest('button')||!e.isPrimary)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};try{surface.setPointerCapture(e.pointerId)}catch{}});surface.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)setPage(dx<0?1:0)});surface.addEventListener('pointercancel',()=>start=null);}
-// On the deployed same-origin site, keep the original 3D drag and modal interactions intact.
 function connectPortfolio(){
   try{
     const d=pf.contentDocument;if(!d?.body||!d.getElementById('reader-track')||d.documentElement.dataset.demoNavigation==='ready')return;
@@ -85,18 +22,19 @@ function connectPortfolio(){
     `;d.head.appendChild(style);
     function check(){
       modal=!!d.querySelector('.modal.active');updateNav();
-      const spread=d.querySelector('#reader-track img[src="pages/decision-02.webp"]');
+      const spread=d.querySelector('#reader-track img[src="pages/decision-02-direct.svg"]');
       if(!spread||d.querySelector('#reader-track .reader-demo-actions'))return;
       const row=d.createElement('div');row.className='reader-demo-actions';
       spread.after(row);
       const button=d.createElement('button');button.type='button';button.className='back-to-top reader-demo-button';button.innerHTML='<span>Interactive Demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
-      button.addEventListener('click',()=>{if(page===0){$('project-scroll').scrollTop=0;setPage(1);}});row.append(button);
+      button.addEventListener('click',()=>goDemo(16));row.append(button);
     }
     new MutationObserver(check).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});check();
-    d.addEventListener('wheel',onWheel,{passive:false});d.addEventListener('keydown',onKey);
+    if(history.state?.readerPage){const p=history.state.readerPage;history.replaceState(null,'');d.defaultView.openReader?.(p);}
+    d.addEventListener('keydown',onKey);
   }catch{}
 }
 pf.addEventListener('load',connectPortfolio);connectPortfolio();
-const scroll=$('project-scroll'), steps=$('steps-frame'), stepsViewport=$('steps-viewport');let stepsVisible=true;function syncSteps(){steps.contentWindow?.postMessage({type:'steps-play',play:page===1&&stepsVisible&&!document.hidden},'*')}function sizeSteps(){steps.style.transform=`scale(${stepsViewport.clientWidth/1200})`};$('try-button').onclick=()=>$('try-section').scrollIntoView({behavior:'smooth',block:'start'});new IntersectionObserver(([entry])=>{stepsVisible=entry.isIntersecting;syncSteps()},{root:scroll,threshold:.25}).observe(stepsViewport);window.addEventListener('message',e=>{if(e.source===steps.contentWindow&&e.data?.type==='steps-ready')syncSteps()});document.addEventListener('visibilitychange',syncSteps);window.addEventListener('resize',()=>{sizeDemo();sizeSteps()});sizeDemo();sizeSteps();
+
 })();
 </script></body></html>
